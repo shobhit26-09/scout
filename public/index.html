@@ -48,7 +48,7 @@
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>A fix written out for every finding</li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>Trust verdict with the evidence behind it</li>
       </ul>
-      <a class="btn" href="/crawl/d155619f32">Open the full report <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="/sample">Open the full report <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="card" id="sampleCard" aria-live="polite">
       <div class="pv-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">scout / report / stripe.com</span></div>
@@ -92,7 +92,7 @@
 import {nav,foot,ring,ago,tone,esc} from '/ui.js';
 document.getElementById('nav').innerHTML=nav;document.getElementById('foot').innerHTML=foot;
 document.getElementById('ctaTop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>u.focus({preventScroll:true}),400)};
-fetch('/api/crawl/d155619f32').then(r=>r.json()).then(d=>{
+fetch('/api/crawl/sample').then(r=>r.json()).then(d=>{
  const top=d.findings.filter(x=>x.severity!=='pass').slice(0,3),pick=top.length?top:d.findings.slice(0,3);
  const tv=d.trust?{safe:['t-safe','Safe'],suspicious:['t-suspicious','Suspicious'],high:['t-high','High risk']}[d.trust.verdict]:null;
  document.getElementById('sampleCard').innerHTML=`<div class="pv-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">scout / report / ${esc(d.host)}</span></div><div class="pv-body">${ring(d.score)}<div><h3>${esc(d.host)}</h3>${tv?`<span class="trust ${tv[0]}">Trust: ${tv[1]}</span>`:''}<div class="cats">${Object.entries(d.categories).sort((x,y)=>x[1]-y[1]).slice(0,5).map(([k,v])=>`<span class="cat">${esc(k)}<i class="s-${tone(v)}">${v}</i></span>`).join('')}</div></div></div><div class="rows">${pick.map(x=>`<div class="row"><button tabindex="-1" type="button"><span class="t">${esc(x.title)}</span><span class="badge b-${x.severity}">${x.severity}</span></button></div>`).join('')}</div>`;

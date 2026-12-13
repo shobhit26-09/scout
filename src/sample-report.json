@@ -1,0 +1,295 @@
+{
+ "id": "dade999f2e",
+ "createdAt": 1797149753399,
+ "trust": {
+  "verdict": "safe",
+  "points": 0,
+  "safeBrowsing": "unavailable",
+  "domainAge": {
+   "created": 1525819685787,
+   "registrar": "Name.com, Inc."
+  }
+ },
+ "url": "https://stocksensee.netlify.app/",
+ "finalUrl": "https://stocksensee.netlify.app/",
+ "host": "stocksensee.netlify.app",
+ "title": "StockSense — Indian Stock Market Dashboard for NSE & BSE",
+ "score": 87,
+ "categories": {
+  "Security": 95,
+  "SEO": 94,
+  "Accessibility": 100,
+  "Mobile": 100,
+  "Social": 100,
+  "Links": 99,
+  "Performance": 100,
+  "Crawlability": 100,
+  "Trust": 100
+ },
+ "findings": [
+  {
+   "id": "https",
+   "category": "Security",
+   "severity": "pass",
+   "title": "Served over HTTPS",
+   "detail": "The page loads on an encrypted connection.",
+   "fix": ""
+  },
+  {
+   "id": "hsts",
+   "category": "Security",
+   "severity": "pass",
+   "title": "HSTS enabled",
+   "detail": "max-age=31536000; includeSubDomains; preload",
+   "fix": ""
+  },
+  {
+   "id": "csp",
+   "category": "Security",
+   "severity": "warning",
+   "title": "No Content-Security-Policy header",
+   "detail": "A CSP limits which scripts and resources can run, which blunts cross-site scripting.",
+   "fix": "Start with `Content-Security-Policy: default-src 'self'` and allow only the sources you use."
+  },
+  {
+   "id": "xfo",
+   "category": "Security",
+   "severity": "pass",
+   "title": "Clickjacking protection set",
+   "detail": "SAMEORIGIN",
+   "fix": ""
+  },
+  {
+   "id": "xcto",
+   "category": "Security",
+   "severity": "pass",
+   "title": "X-Content-Type-Options: nosniff",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "referrer",
+   "category": "Security",
+   "severity": "pass",
+   "title": "Referrer-Policy set",
+   "detail": "strict-origin-when-cross-origin",
+   "fix": ""
+  },
+  {
+   "id": "permissions",
+   "category": "Security",
+   "severity": "pass",
+   "title": "Permissions-Policy set",
+   "detail": "camera=(), microphone=(), geolocation=(), payment=()",
+   "fix": ""
+  },
+  {
+   "id": "mixed",
+   "category": "Security",
+   "severity": "pass",
+   "title": "No mixed content found",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "title",
+   "category": "SEO",
+   "severity": "pass",
+   "title": "Title length is good (56 chars)",
+   "detail": "\"StockSense — Indian Stock Market Dashboard for NSE & BSE\"",
+   "fix": ""
+  },
+  {
+   "id": "description",
+   "category": "SEO",
+   "severity": "warning",
+   "title": "Meta description is long (167 chars)",
+   "detail": "It will be cut off in search results.",
+   "fix": "Trim to 160 characters or fewer.",
+   "evidence": [
+    {
+     "html": "<meta name=\"description\" content=\"StockSense is a free Indian stock market dashboard: live NIFTY and Sensex charts, market movers, sector flows, FII/DII data, sentiment and news for NSE and BSE stocks.\">",
+     "where": "head"
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "category": "SEO",
+   "severity": "pass",
+   "title": "Exactly one <h1>",
+   "detail": "\"StockSense: Indian stock market dashboard for NSE and BSE\"",
+   "fix": ""
+  },
+  {
+   "id": "heading-order",
+   "category": "Accessibility",
+   "severity": "pass",
+   "title": "Heading hierarchy is in order",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "canonical",
+   "category": "SEO",
+   "severity": "pass",
+   "title": "Canonical URL set",
+   "detail": "https://stocksensee.netlify.app/",
+   "fix": ""
+  },
+  {
+   "id": "lang",
+   "category": "Accessibility",
+   "severity": "pass",
+   "title": "Language declared (en)",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "viewport",
+   "category": "Mobile",
+   "severity": "pass",
+   "title": "Mobile viewport tag present",
+   "detail": "width=device-width, initial-scale=1.0",
+   "fix": ""
+  },
+  {
+   "id": "og",
+   "category": "Social",
+   "severity": "pass",
+   "title": "Open Graph tags complete",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "twitter",
+   "category": "Social",
+   "severity": "pass",
+   "title": "Twitter/X card set",
+   "detail": "summary_large_image",
+   "fix": ""
+  },
+  {
+   "id": "favicon",
+   "category": "Social",
+   "severity": "pass",
+   "title": "Favicon declared",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "jsonld",
+   "category": "SEO",
+   "severity": "pass",
+   "title": "Structured data found (3 blocks)",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "links-count",
+   "category": "Links",
+   "severity": "info",
+   "title": "13 internal and 0 external links",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "broken",
+   "category": "Links",
+   "severity": "pass",
+   "title": "No broken links in 11 checked",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "content",
+   "category": "SEO",
+   "severity": "info",
+   "title": "Thin content (89 words)",
+   "detail": "Pages with very little text rarely rank. If this is a JavaScript app, crawlers may only see an empty shell.",
+   "fix": "Add useful text, or prerender the page so its content is in the raw HTML."
+  },
+  {
+   "id": "ttfb",
+   "category": "Performance",
+   "severity": "pass",
+   "title": "Fast response (232 ms)",
+   "detail": "Time for the server to return the full HTML.",
+   "fix": ""
+  },
+  {
+   "id": "size",
+   "category": "Performance",
+   "severity": "pass",
+   "title": "HTML size is 7 KB",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "compression",
+   "category": "Performance",
+   "severity": "pass",
+   "title": "Compression on (br)",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "robots",
+   "category": "Crawlability",
+   "severity": "pass",
+   "title": "robots.txt found",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "id": "sitemap",
+   "category": "Crawlability",
+   "severity": "pass",
+   "title": "Sitemap found (766 URLs)",
+   "detail": "https://stocksensee.netlify.app/sitemap.xml",
+   "fix": ""
+  },
+  {
+   "id": "trust-sb",
+   "category": "Trust",
+   "severity": "info",
+   "title": "Blacklist check unavailable",
+   "detail": "Google Safe Browsing was not checked (no API key configured). The verdict uses the other signals only.",
+   "fix": "",
+   "neutral": true
+  },
+  {
+   "id": "trust-age",
+   "category": "Trust",
+   "severity": "pass",
+   "title": "Domain registered 9 years ago",
+   "detail": "Registered 2018-05-08 (9 years ago) via Name.com, Inc.",
+   "fix": ""
+  },
+  {
+   "id": "trust-contact",
+   "category": "Trust",
+   "severity": "pass",
+   "title": "Privacy and contact links present",
+   "detail": "",
+   "fix": ""
+  }
+ ],
+ "stats": {
+  "responseMs": 232,
+  "htmlKb": 7,
+  "words": 89,
+  "images": 0,
+  "links": 13,
+  "linksChecked": 11,
+  "brokenLinks": 0,
+  "headings": 1
+ },
+ "outline": [
+  {
+   "level": 1,
+   "text": "StockSense: Indian stock market dashboard for NSE and BSE"
+  }
+ ],
+ "sample": true
+}

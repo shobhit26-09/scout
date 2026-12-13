@@ -7,6 +7,7 @@ import { crawlSite } from './site-crawl.js';
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { saveCrawl, getCrawl, hostHistory, recent } from './db.js';
+const sampleReport = JSON.parse(readFileSync(new URL('./sample-report.json', import.meta.url), 'utf8'));
 
 const app = express();
 const pub = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -66,6 +67,8 @@ app.get('/api/site-crawl/:job', (req, res) => {
   res.json({ status: j.status, progress: j.progress, id: j.resultId, error: j.error });
 });
 const wrap = (fn) => (req, res) => fn(req, res).catch(() => res.status(502).json({ error: 'Storage is unavailable right now.' }));
+// A saved, real audit so the sample link on the home page never depends on the database.
+app.get('/api/crawl/sample', (_req, res) => res.json(sampleReport));
 app.get('/api/crawl/:id', wrap(async (req, res) => {
   const r = /^[a-f0-9]{10}$/.test(req.params.id) && await getCrawl(req.params.id);
   if (!r) return res.status(404).json({ error: 'Report not found.' });
@@ -115,6 +118,10 @@ app.get('/crawl/:id', async (req, res) => {
     if (r) html = html.replace(/<title>.*?<\/title>/, shareTags(r, `${req.protocol}://${req.get('host')}`, req.params.id));
   } catch { /* fall back to the plain page */ }
   res.type('html').send(html);
+});
+app.get('/sample', (req, res) => {
+  const html = reportHtml.replace(/<title>.*?<\/title>/, shareTags(sampleReport, `${req.protocol}://${req.get('host')}`, 'sample'));
+  res.type('html').set('Cache-Control', 'public, max-age=0, must-revalidate').send(html);
 });
 app.get('/site/:host', (_req, res) => res.sendFile(path.join(pub, 'site.html')));
 app.use((_req, res) => res.status(404).sendFile(path.join(pub, '404.html')));
