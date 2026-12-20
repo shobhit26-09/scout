@@ -21,6 +21,17 @@ test('private addresses are rejected', async () => {
   await assert.rejects(assertPublicUrl('http://192.168.1.1/'));
   await assert.rejects(assertPublicUrl('ftp://example.com/'));
 });
+test('IPv4-mapped IPv6 addresses are checked as IPv4', async () => {
+  // The URL parser rewrites ::ffff:127.0.0.1 to ::ffff:7f00:1, so these used to slip past the guard.
+  for (const u of ['http://[::ffff:127.0.0.1]/', 'http://[::ffff:7f00:1]/', 'http://[::ffff:10.0.0.5]/', 'http://[::ffff:a9fe:a9fe]/', 'http://[::]/']) {
+    await assert.rejects(assertPublicUrl(u), u);
+  }
+});
+test('public addresses still pass the guard', async () => {
+  for (const u of ['http://8.8.8.8/', 'http://[2606:4700:4700::1111]/', 'http://[::ffff:808:808]/']) {
+    await assert.doesNotReject(assertPublicUrl(u), u);
+  }
+});
 
 test('flags missing security headers, mixed content and weak cookies', () => {
   const p = base(); p.headers = {}; p.mixedContent = { count: 2, samples: ['http://a.test/x.js'] };
