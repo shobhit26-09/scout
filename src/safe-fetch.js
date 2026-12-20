@@ -5,10 +5,26 @@ const MAX_BYTES = 2_000_000;
 const TIMEOUT_MS = 10_000;
 export const UA = 'ScoutBot/1.0 (+https://github.com/shobhit26-09/scout)';
 
+// ::ffff:127.0.0.1 reaches IPv4 loopback, so a mapped address is checked as IPv4.
+// The URL parser always rewrites it in hex (::ffff:7f00:1), so the dotted form never
+// arrives here; both are handled in case a caller passes one in directly.
+function mappedIPv4(l) {
+  if (!l.startsWith('::ffff:')) return null;
+  const rest = l.slice(7);
+  if (net.isIPv4(rest)) return rest;
+  const m = /^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(rest);
+  if (!m) return null;
+  const hi = parseInt(m[1], 16), lo = parseInt(m[2], 16);
+  return `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
+}
+
 function isPrivate(ip) {
   if (net.isIPv6(ip)) {
-    const l = ip.toLowerCase();
-    return l === '::1' || l.startsWith('fc') || l.startsWith('fd') || l.startsWith('fe80') || l.startsWith('::ffff:127.') || l.startsWith('::ffff:10.') || l.startsWith('::ffff:192.168.');
+    const l = ip.toLowerCase().replace(/^\[|\]$/g, '');
+    if (l === '::' || l === '::1') return true;
+    const mapped = mappedIPv4(l);
+    if (mapped) return isPrivate(mapped);
+    return l.startsWith('fc') || l.startsWith('fd') || l.startsWith('fe80');
   }
   const [a, b] = ip.split('.').map(Number);
   return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
