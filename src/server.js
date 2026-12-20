@@ -3,6 +3,7 @@ import { nav, foot } from '../public/ui.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crawl } from './crawler.js';
+import { assertPublicUrl } from './safe-fetch.js';
 import { crawlSite } from './site-crawl.js';
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -28,9 +29,17 @@ function limited(ip) {
 }
 let inflight = 0;
 
+// Reject a URL the crawler cannot use before it costs the visitor a rate-limit slot or a job.
+const normalizeUrl = (raw) => (/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+async function rejectBadUrl(url) {
+  try { await assertPublicUrl(normalizeUrl(url)); return null; } catch (e) { return e.message || 'That URL cannot be audited.'; }
+}
+
 app.post('/api/crawl', async (req, res) => {
   const url = String(req.body?.url || '').slice(0, 2000);
   if (!url) return res.status(400).json({ error: 'Enter a URL to audit.' });
+  const bad = await rejectBadUrl(url);
+  if (bad) return res.status(400).json({ error: bad });
   if (limited(req.ip)) return res.status(429).json({ error: 'Easy there. Six audits per 10 minutes per visitor.' });
   if (inflight >= 4) return res.status(503).json({ error: 'Busy right now. Try again in a few seconds.' });
   inflight++;
@@ -44,9 +53,11 @@ app.post('/api/crawl', async (req, res) => {
 // Whole-site crawls run as background jobs; the page polls for progress.
 const jobs = new Map(), siteHits = new Map();
 let siteRunning = 0;
-app.post('/api/site-crawl', (req, res) => {
+app.post('/api/site-crawl', async (req, res) => {
   const url = String(req.body?.url || '').slice(0, 2000);
   if (!url) return res.status(400).json({ error: 'Enter a URL to crawl.' });
+  const bad = await rejectBadUrl(url);
+  if (bad) return res.status(400).json({ error: bad });
   const now = Date.now(), arr = (siteHits.get(req.ip) || []).filter((t) => now - t < 10 * 60_000);
   if (arr.length >= 2) return res.status(429).json({ error: 'Whole-site crawls are limited to two per 10 minutes per visitor.' });
   if (siteRunning >= 1) return res.status(503).json({ error: 'Another site crawl is running. Try again in a minute.' });
