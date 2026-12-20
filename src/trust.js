@@ -133,7 +133,13 @@ export function trustFindings({ host, url, https, chain = [], $, text, signals, 
   const badges = $('img').get().filter((i) => BADGES.test(`${$(i).attr('alt') || ''} ${$(i).attr('src') || ''}`));
   if (badges.length) { out.push(f('trust-badge', 'info', `${badges.length} trust badge image${badges.length > 1 ? 's' : ''} that cannot be verified`, 'A badge image can be copied by anyone. A real one links to the issuer\'s verification page.', 'Link badges to their verification page, or remove them.', 1)); ev('trust-badge', badges); }
 
-  const points = out.reduce((s, x) => s + (x.severity === 'pass' ? 0 : x.points), 0);
-  const verdict = sb.status === 'threat' || points >= 6 ? 'high' : points >= 3 ? 'suspicious' : 'safe';
+  const risks = out.filter((x) => x.severity !== 'pass' && x.points > 0);
+  const points = risks.reduce((s, x) => s + x.points, 0);
+  // Domain age is a trait, not evidence: a three-week-old domain is common for a new business.
+  // The top verdict needs a threat listing, a direct critical signal (an insecure password form,
+  // a brand claimed on a domain that is not its own) or several independent signals together.
+  const direct = risks.some((x) => x.id !== 'trust-age' && x.severity === 'critical');
+  const verdict = sb.status === 'threat' || direct || (risks.length >= 2 && points >= 6) ? 'high'
+    : points >= 3 ? 'suspicious' : 'safe';
   return { findings: out.map(({ points: _p, ...x }) => x), evidence, trust: { verdict, points, safeBrowsing: sb.status, domainAge: age?.ok ? { created: age.created, registrar: age.registrar } : null } };
-  }
+}
